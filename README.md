@@ -22,7 +22,7 @@ The directory name must match the host's Tailscale machine name.
 - `panel-modeler/` - internal static panel database for the panel-modeler desktop application.
 - `calnode/` - self-hosted CalNode booking service with SQLite and Mailcow SMTP.
 - `outline/` - Outline knowledge base with VoidAuth OIDC sign-in.
-- `gh-dispatch/` - hourly `workflow_dispatch` trigger for Ultramarine-Linux/packages' update workflow.
+- `gh-dispatch/` - scheduled `workflow_dispatch` triggers for Ultramarine-Linux/packages and terrapkg/packages.
 
 ## Host assumptions
 
