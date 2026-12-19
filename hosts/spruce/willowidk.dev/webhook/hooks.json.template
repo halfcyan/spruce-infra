@@ -2,7 +2,7 @@
   {
     "id": "rebuild-site",
     "execute-command": "/opt/rebuild.sh",
-    "command-working-directory": "/var/www",
+    "command-working-directory": "/srv/site",
     "trigger-rule": {
       "and": [
         {

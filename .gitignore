@@ -22,6 +22,7 @@
 
 # local app checkouts mounted into containers
 **/site/
+/hosts/spruce/willowidk.dev/public/
 
 # OS/editor noise
 .DS_Store

@@ -6,11 +6,15 @@ Image=willowidk-webhook.build
 ContainerName=willowidk-webhook
 Network=npm.network
 EnvironmentFile=%h/spruce-infra/hosts/spruce/willowidk.dev/.env
-Volume=%h/spruce-infra/hosts/spruce/willowidk.dev/site:/var/www:z
+Environment=npm_config_store_dir=/pnpm-store
+Volume=%h/spruce-infra/hosts/spruce/willowidk.dev/site:/srv/site:z
+Volume=%h/spruce-infra/hosts/spruce/willowidk.dev/public:/srv/public:z
+Volume=willowidk-pnpm-store.volume:/pnpm-store
 Volume=%h/spruce-infra/hosts/spruce/willowidk.dev/rebuild.sh:/opt/rebuild.sh:ro,z
 Volume=%h/spruce-infra/hosts/spruce/willowidk.dev/webhook/hooks.json.template:/etc/webhook/hooks.json.template:ro,z
 
 [Service]
+ExecStartPre=/usr/bin/mkdir -p %h/spruce-infra/hosts/spruce/willowidk.dev/public
 Restart=always
 TimeoutStartSec=900
 

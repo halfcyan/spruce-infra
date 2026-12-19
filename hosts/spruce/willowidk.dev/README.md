@@ -1,15 +1,24 @@
 # willowidk.dev
 
-Static site service plus GitHub webhook updater. `willowidk-webhook.build` builds the
-webhook image from `webhook/Containerfile`. Restart `willowidk-webhook-build` to rebuild it.
+SvelteKit static site served by Nginx, plus a GitHub webhook that rebuilds it on push.
+`willowidk-webhook.build` builds the webhook image (webhook, Node 24 and pnpm) from
+`webhook/Containerfile`. Restart `willowidk-webhook-build` to rebuild it.
 
 ## Runtime layout
 
-`site/` is intentionally ignored by Git and should be a separate clone of the website repository:
+Both of these are ignored by Git:
+
+- `site/` - a separate clone of the website repository. The webhook pulls and builds it here.
+- `public/` - build output. Each build is copied to `public/releases/<commit>` and
+  `public/current` is swapped to point at it, so Nginx never serves a half-written site.
+  The two previous releases are kept for rollback.
 
 ```sh
 git clone git@github.com:halfcyan/willowidk.dev.git site
 ```
+
+pnpm's package store lives in the `willowidk-pnpm-store` volume so rebuilds don't
+redownload everything.
 
 ## Setup
 
@@ -24,6 +33,18 @@ Start:
 
 ```sh
 systemctl --user start willowidk-nginx willowidk-webhook
+```
+
+Nginx 404s until the first build exists, so run one by hand:
+
+```sh
+podman exec willowidk-webhook /opt/rebuild.sh
+```
+
+To roll back, point `current` at an older release:
+
+```sh
+ln -sfn releases/<commit> public/current
 ```
 
 ## GitHub webhook
